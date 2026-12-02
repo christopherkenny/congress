@@ -12,6 +12,7 @@ cong_bill(
   item = NULL,
   from_date = NULL,
   to_date = NULL,
+  sort = NULL,
   limit = 20,
   offset = 0,
   format = "json",
@@ -47,6 +48,12 @@ cong_bill(
 - to_date:
 
   end date for search, e.g. `'2022-04-03'`. Defaults to most recent.
+
+- sort:
+
+  sort order for bill lists, e.g. `'updateDate desc'`,
+  `'updateDate asc'`, `'introducedDate desc'`, or
+  `'introducedDate asc'`. Defaults to most recent action date.
 
 - limit:
 
@@ -89,5 +96,7 @@ cong_bill(congress = 117)
 cong_bill(congress = 117, type = 'hr', number = 3076)
 
 cong_bill(congress = 117, type = 'hr', number = 3076, item = 'actions')
+
+cong_bill(congress = 119, sort = 'introducedDate desc')
 }
 ```

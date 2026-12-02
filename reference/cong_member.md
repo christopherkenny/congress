@@ -20,6 +20,7 @@ cong_member(
   current_member = FALSE,
   from_date = NULL,
   to_date = NULL,
+  sort = NULL,
   limit = 20,
   offset = 0,
   format = "json",
@@ -61,6 +62,12 @@ cong_member(
 - to_date:
 
   end date for search, e.g. `'2022-04-03'`. Defaults to most recent.
+
+- sort:
+
+  sort order for `'sponsored-legislation'` or
+  `'cosponsored-legislation'` items, e.g. `'introducedDate desc'` or
+  `'introducedDate asc'`. Defaults to the API's default order.
 
 - limit:
 
@@ -106,6 +113,8 @@ cong_member()
 cong_member(bioguide = 'L000174')
 
 cong_member(bioguide = 'L000174', item = 'sponsored-legislation')
+
+cong_member(bioguide = 'L000174', item = 'sponsored-legislation', sort = 'introducedDate desc')
 
 cong_member(congress = 118)
 

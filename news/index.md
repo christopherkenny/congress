@@ -2,6 +2,14 @@
 
 ## congress 0.1.1
 
+- Adds `sort` argument to
+  [`cong_bill()`](http://christophertkenny.com/congress/reference/cong_bill.md)
+  to sort bill lists by `introducedDate` or `updateDate`, following
+  upstream API edits from August 2026.
+- Adds `sort` argument to
+  [`cong_member()`](http://christophertkenny.com/congress/reference/cong_member.md)
+  to sort sponsored and cosponsored legislation by `introducedDate`,
+  following upstream API edits from May 2026.
 - Addresses an issue where
   [`cong_request_next()`](http://christophertkenny.com/congress/reference/cong_request_next.md)
   would not make the follow-up request for some endpoints
