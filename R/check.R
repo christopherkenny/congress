@@ -13,3 +13,10 @@ check_date <- function(date) {
   }
   date
 }
+
+check_sort <- function(x) {
+  if (is.null(x)) {
+    return(NULL)
+  }
+  gsub('+', ' ', x, fixed = TRUE)
+}

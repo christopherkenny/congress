@@ -1,0 +1,93 @@
+{
+    "bills": [
+        {
+            "congress": 119,
+            "introducedDate": "2026-12-01",
+            "latestAction": {
+                "actionDate": "2026-12-01",
+                "text": "Referred to the House Committee on Armed Services."
+            },
+            "number": "11183",
+            "originChamber": "House",
+            "originChamberCode": "H",
+            "title": "To require the Comptroller General of the United States report on the Acquisition Transformation Strategy of the Department of Defense, and for other purposes.",
+            "type": "HR",
+            "updateDate": "2026-12-02",
+            "updateDateIncludingText": "2026-12-02",
+            "url": "https://v3/bill/119/hr/11183?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2026-12-01",
+            "latestAction": {
+                "actionDate": "2026-12-01",
+                "text": "Referred to the House Committee on Ways and Means."
+            },
+            "number": "11182",
+            "originChamber": "House",
+            "originChamberCode": "H",
+            "title": "To amend the Internal Revenue Code of 1986 to make permanent the temporary special allowance for qualified production property.",
+            "type": "HR",
+            "updateDate": "2026-12-02",
+            "updateDateIncludingText": "2026-12-02",
+            "url": "https://v3/bill/119/hr/11182?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2026-12-01",
+            "latestAction": {
+                "actionDate": "2026-12-01",
+                "text": "Referred to the House Committee on Energy and Commerce."
+            },
+            "number": "11181",
+            "originChamber": "House",
+            "originChamberCode": "H",
+            "title": "To increase language access to behavioral health services at eligible health centers, and for other purposes.",
+            "type": "HR",
+            "updateDate": "2026-12-02",
+            "updateDateIncludingText": "2026-12-02",
+            "url": "https://v3/bill/119/hr/11181?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2026-12-01",
+            "latestAction": {
+                "actionDate": "2026-12-01",
+                "text": "Referred to the House Committee on Financial Services."
+            },
+            "number": "11180",
+            "originChamber": "House",
+            "originChamberCode": "H",
+            "title": "To award a Congressional Gold Medal to Gertrudejane Holliday Stone, in recognition of her contributions to the Nation.",
+            "type": "HR",
+            "updateDate": "2026-12-02",
+            "updateDateIncludingText": "2026-12-02",
+            "url": "https://v3/bill/119/hr/11180?format=json"
+        },
+        {
+            "congress": 119,
+            "introducedDate": "2026-12-01",
+            "latestAction": {
+                "actionDate": "2026-12-01",
+                "text": "Referred to the House Committee on Energy and Commerce."
+            },
+            "number": "11179",
+            "originChamber": "House",
+            "originChamberCode": "H",
+            "title": "To require State regulatory authorities to submit to the Energy Information Administration data and other relevant information on grid utilization, and for other purposes.",
+            "type": "HR",
+            "updateDate": "2026-12-02",
+            "updateDateIncludingText": "2026-12-02",
+            "url": "https://v3/bill/119/hr/11179?format=json"
+        }
+    ],
+    "pagination": {
+        "count": 20274,
+        "next": "https://v3/bill/119?sort=introducedDate desc&offset=5&limit=5&format=json"
+    },
+    "request": {
+        "congress": "119",
+        "contentType": "application/json",
+        "format": "json"
+    }
+}

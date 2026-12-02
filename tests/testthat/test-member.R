@@ -57,3 +57,10 @@ with_mock_dir('t/member7', {
     expect_s3_class(x, 'tbl_df')
   })
 })
+
+with_mock_dir('t/member8', {
+  test_that('cong_member with sort works', {
+    x <- cong_member(bioguide = 'L000174', item = 'sponsored-legislation', sort = 'introducedDate desc')
+    expect_s3_class(x, 'tbl_df')
+  })
+})

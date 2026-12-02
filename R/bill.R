@@ -7,6 +7,9 @@
 #' `'relatedbills'`, `'subjects'`, '`summaries`', `'text'`, or `'titles'`
 #' @param from_date start date for search, e.g. `'2022-04-01'`. Defaults to most recent.
 #' @param to_date end date for search, e.g. `'2022-04-03'`. Defaults to most recent.
+#' @param sort sort order for bill lists, e.g.
+#' `'updateDate desc'`, `'updateDate asc'`, `'introducedDate desc'`, or `'introducedDate asc'`.
+#' Defaults to most recent action date.
 #' @param limit number of records to return. Default is 20. Will be truncated to between 1 and 250.
 #' @param offset number of records to skip. Default is 0. Must be non-negative.
 #' @param clean Default is TRUE. Should output be returned as a `tibble` (`TRUE`) or requested `format`.
@@ -28,12 +31,14 @@
 #'
 #' cong_bill(congress = 117, type = 'hr', number = 3076, item = 'actions')
 #'
+#' cong_bill(congress = 119, sort = 'introducedDate desc')
+#'
 cong_bill <- function(congress = NULL, type = NULL, number = NULL, item = NULL,
-                      from_date = NULL, to_date = NULL,
+                      from_date = NULL, to_date = NULL, sort = NULL,
                       limit = 20, offset = 0,
                       format = 'json', clean = TRUE) {
-  sort <- NULL
   check_format(format)
+  sort <- check_sort(sort)
   if (clean) {
     format <- 'json'
   }

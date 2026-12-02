@@ -11,6 +11,7 @@ cong_bill(
   item = NULL,
   from_date = NULL,
   to_date = NULL,
+  sort = NULL,
   limit = 20,
   offset = 0,
   format = "json",
@@ -30,6 +31,10 @@ cong_bill(
 \item{from_date}{start date for search, e.g. \code{'2022-04-01'}. Defaults to most recent.}
 
 \item{to_date}{end date for search, e.g. \code{'2022-04-03'}. Defaults to most recent.}
+
+\item{sort}{sort order for bill lists, e.g.
+\code{'updateDate desc'}, \code{'updateDate asc'}, \code{'introducedDate desc'}, or \code{'introducedDate asc'}.
+Defaults to most recent action date.}
 
 \item{limit}{number of records to return. Default is 20. Will be truncated to between 1 and 250.}
 
@@ -56,6 +61,8 @@ cong_bill(congress = 117)
 cong_bill(congress = 117, type = 'hr', number = 3076)
 
 cong_bill(congress = 117, type = 'hr', number = 3076, item = 'actions')
+
+cong_bill(congress = 119, sort = 'introducedDate desc')
 \dontshow{\}) # examplesIf}
 }
 \seealso{

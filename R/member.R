@@ -15,6 +15,8 @@
 #' @param current_member Logical. Should only current members be returned? Default is `FALSE`.
 #' @param from_date start date for search, e.g. `'2022-04-01'`. Defaults to most recent.
 #' @param to_date end date for search, e.g. `'2022-04-03'`. Defaults to most recent.
+#' @param sort sort order for `'sponsored-legislation'` or `'cosponsored-legislation'` items,
+#' e.g. `'introducedDate desc'` or `'introducedDate asc'`. Defaults to the API's default order.
 #' @param limit number of records to return. Default is 20. Will be truncated to between 1 and 250.
 #' @param offset number of records to skip. Default is 0. Must be non-negative.
 #' @param clean Default is TRUE. Should output be returned as a `tibble` (`TRUE`) or requested `format`.
@@ -34,6 +36,8 @@
 #'
 #' cong_member(bioguide = 'L000174', item = 'sponsored-legislation')
 #'
+#' cong_member(bioguide = 'L000174', item = 'sponsored-legislation', sort = 'introducedDate desc')
+#'
 #' cong_member(congress = 118)
 #'
 #' cong_member(congress = 118, state = 'CA')
@@ -46,11 +50,11 @@ cong_member <- function(bioguide = NULL, item = NULL,
                         congress = NULL,
                         state = NULL, district = NULL,
                         current_member = FALSE,
-                        from_date = NULL, to_date = NULL,
+                        from_date = NULL, to_date = NULL, sort = NULL,
                         limit = 20, offset = 0,
                         format = 'json', clean = TRUE) {
-  sort <- NULL
   check_format(format)
+  sort <- check_sort(sort)
   if (clean) {
     format <- 'json'
   }

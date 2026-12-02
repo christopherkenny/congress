@@ -43,3 +43,10 @@ with_mock_dir('t/bill6', {
     expect_s3_class(x, 'tbl_df')
   })
 })
+
+with_mock_dir('t/bill7', {
+  test_that('`cong_bill()` with sort works', {
+    x <- cong_bill(congress = 119, sort = 'introducedDate desc', limit = 5)
+    expect_s3_class(x, 'tbl_df')
+  })
+})
