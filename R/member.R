@@ -16,7 +16,7 @@
 #' @param from_date start date for search, e.g. `'2022-04-01'`. Defaults to most recent.
 #' @param to_date end date for search, e.g. `'2022-04-03'`. Defaults to most recent.
 #' @param sort sort order for `'sponsored-legislation'` or `'cosponsored-legislation'` items,
-#' e.g. `'introducedDate desc'` or `'introducedDate asc'`. Defaults to the API's default order.
+#' e.g. `'introducedDate desc'` or `'introducedDate asc'`. Uses the API default order.
 #' @param limit number of records to return. Default is 20. Will be truncated to between 1 and 250.
 #' @param offset number of records to skip. Default is 0. Must be non-negative.
 #' @param clean Default is TRUE. Should output be returned as a `tibble` (`TRUE`) or requested `format`.
@@ -46,13 +46,21 @@
 #'
 #' cong_member(state = 'MI', district = 2)
 #'
-cong_member <- function(bioguide = NULL, item = NULL,
-                        congress = NULL,
-                        state = NULL, district = NULL,
-                        current_member = FALSE,
-                        from_date = NULL, to_date = NULL, sort = NULL,
-                        limit = 20, offset = 0,
-                        format = 'json', clean = TRUE) {
+cong_member <- function(
+  bioguide = NULL,
+  item = NULL,
+  congress = NULL,
+  state = NULL,
+  district = NULL,
+  current_member = FALSE,
+  from_date = NULL,
+  to_date = NULL,
+  sort = NULL,
+  limit = 20,
+  offset = 0,
+  format = 'json',
+  clean = TRUE
+) {
   check_format(format)
   sort <- check_sort(sort)
   if (clean) {
@@ -61,13 +69,22 @@ cong_member <- function(bioguide = NULL, item = NULL,
 
   from_date <- check_date(from_date)
   to_date <- check_date(to_date)
-  if (is.null(from_date) & !is.null(to_date) || !is.null(from_date) & is.null(to_date)) {
-    cli::cli_abort('Either both or neither of {.arg from_date} and {.arg to_date} must be specified.')
+  if (
+    is.null(from_date) &
+      !is.null(to_date) ||
+      !is.null(from_date) & is.null(to_date)
+  ) {
+    cli::cli_abort(
+      'Either both or neither of {.arg from_date} and {.arg to_date} must be specified.'
+    )
   }
 
   endpt <- member_endpoint(
-    bioguide = bioguide, item = item,
-    congress = congress, state = state, district = district
+    bioguide = bioguide,
+    item = item,
+    congress = congress,
+    state = state,
+    district = district
   )
   req <- httr2::request(base_url = api_url()) |>
     httr2::req_url_path_append(endpt) |>
@@ -86,7 +103,8 @@ cong_member <- function(bioguide = NULL, item = NULL,
   resp <- req |>
     httr2::req_perform()
 
-  formatter <- switch(format,
+  formatter <- switch(
+    format,
     'json' = httr2::resp_body_json,
     'xml' = httr2::resp_body_xml
   )
@@ -108,8 +126,15 @@ cong_member <- function(bioguide = NULL, item = NULL,
           purrr::pluck('member') |>
           tibble::enframe() |>
           tidyr::pivot_wider() |>
-          tidyr::unnest_wider(col = where(~ purrr::pluck_depth(.x) < 4), simplify = TRUE, names_sep = '_') |>
-          dplyr::rename_with(.fn = function(x) stringr::str_sub(x, end = -3), .cols = dplyr::ends_with('_1')) |>
+          tidyr::unnest_wider(
+            col = where(~ purrr::pluck_depth(.x) < 4),
+            simplify = TRUE,
+            names_sep = '_'
+          ) |>
+          dplyr::rename_with(
+            .fn = function(x) stringr::str_sub(x, end = -3),
+            .cols = dplyr::ends_with('_1')
+          ) |>
           clean_names() #|>
         # dplyr::mutate(across(where(is.list), function(x) lapply(x, dplyr::bind_rows)))
       } else {

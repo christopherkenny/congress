@@ -38,7 +38,7 @@ cong_member(
 \item{to_date}{end date for search, e.g. \code{'2022-04-03'}. Defaults to most recent.}
 
 \item{sort}{sort order for \code{'sponsored-legislation'} or \code{'cosponsored-legislation'} items,
-e.g. \code{'introducedDate desc'} or \code{'introducedDate asc'}. Defaults to the API's default order.}
+e.g. \code{'introducedDate desc'} or \code{'introducedDate asc'}. Uses the API default order.}
 
 \item{limit}{number of records to return. Default is 20. Will be truncated to between 1 and 250.}
 
