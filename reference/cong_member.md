@@ -67,7 +67,7 @@ cong_member(
 
   sort order for `'sponsored-legislation'` or
   `'cosponsored-legislation'` items, e.g. `'introducedDate desc'` or
-  `'introducedDate asc'`. Defaults to the API's default order.
+  `'introducedDate asc'`. Uses the API default order.
 
 - limit:
 
