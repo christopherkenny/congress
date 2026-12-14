@@ -12,7 +12,6 @@ cong_bill(
   item = NULL,
   from_date = NULL,
   to_date = NULL,
-  sort = NULL,
   limit = 20,
   offset = 0,
   format = "json",
@@ -49,12 +48,6 @@ cong_bill(
 
   end date for search, e.g. `'2022-04-03'`. Defaults to most recent.
 
-- sort:
-
-  sort order for bill lists, e.g. `'updateDate desc'`,
-  `'updateDate asc'`, `'introducedDate desc'`, or
-  `'introducedDate asc'`. Defaults to most recent action date.
-
 - limit:
 
   number of records to return. Default is 20. Will be truncated to
@@ -78,11 +71,6 @@ cong_bill(
 a [`tibble::tibble`](https://tibble.tidyverse.org/reference/tibble.html)
 or HTTP response if `clean = FALSE`
 
-## See also
-
-[`cong_request_next()`](http://christophertkenny.com/congress/reference/cong_request_next.md)
-to retrieve additional pages of results.
-
 ## Examples
 
 ``` r
@@ -96,7 +84,5 @@ cong_bill(congress = 117)
 cong_bill(congress = 117, type = 'hr', number = 3076)
 
 cong_bill(congress = 117, type = 'hr', number = 3076, item = 'actions')
-
-cong_bill(congress = 119, sort = 'introducedDate desc')
 }
 ```

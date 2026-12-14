@@ -69,11 +69,6 @@ cong_committee(
 a [`tibble::tibble`](https://tibble.tidyverse.org/reference/tibble.html)
 or HTTP response if `clean = FALSE`
 
-## See also
-
-[`cong_request_next()`](http://christophertkenny.com/congress/reference/cong_request_next.md)
-to retrieve additional pages of results.
-
 ## Examples
 
 ``` r
