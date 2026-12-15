@@ -20,6 +20,7 @@ cong_member(
   current_member = FALSE,
   from_date = NULL,
   to_date = NULL,
+  sort = NULL,
   limit = 20,
   offset = 0,
   format = "json",
@@ -62,6 +63,12 @@ cong_member(
 
   end date for search, e.g. `'2022-04-03'`. Defaults to most recent.
 
+- sort:
+
+  sort order for `'sponsored-legislation'` or
+  `'cosponsored-legislation'` items, e.g. `'introducedDate desc'` or
+  `'introducedDate asc'`. Uses the API default order.
+
 - limit:
 
   number of records to return. Default is 20. Will be truncated to
@@ -90,6 +97,11 @@ or HTTP response if `clean = FALSE`
 If an invalid set of these are provided, they will be used in the above
 order.
 
+## See also
+
+[`cong_request_next()`](http://christophertkenny.com/congress/reference/cong_request_next.md)
+to retrieve additional pages of results.
+
 ## Examples
 
 ``` r
@@ -101,6 +113,8 @@ cong_member()
 cong_member(bioguide = 'L000174')
 
 cong_member(bioguide = 'L000174', item = 'sponsored-legislation')
+
+cong_member(bioguide = 'L000174', item = 'sponsored-legislation', sort = 'introducedDate desc')
 
 cong_member(congress = 118)
 
