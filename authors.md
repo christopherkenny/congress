@@ -8,7 +8,7 @@
 ## Citation
 
 Source:
-[`DESCRIPTION`](https://github.com/christopherkenny/congress/blob/v0.1.1/DESCRIPTION)
+[`DESCRIPTION`](https://github.com/christopherkenny/congress/blob/main/DESCRIPTION)
 
 Kenny C (2026). *congress: Access the Congress.gov API*. R package
 version 0.1.1, <https://github.com/christopherkenny/congress>.
