@@ -2,6 +2,8 @@
 
 ## congress 0.1.1
 
+CRAN release: 2026-12-15
+
 - Adds `sort` argument to
   [`cong_bill()`](http://christophertkenny.com/congress/reference/cong_bill.md)
   to sort bill lists by `introducedDate` or `updateDate`, following
